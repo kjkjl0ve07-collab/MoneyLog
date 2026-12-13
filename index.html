@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoneyLog | 나의 가계부</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header><div class="wrap"><strong>MoneyLog</strong><span>나만의 스마트 가계부</span></div></header>
+<main class="wrap">
+  <div class="heading"><div><p class="eyebrow">MY FINANCE</p><h1>나의 가계부</h1><p class="muted">오늘의 기록으로 만드는 건강한 소비 습관</p></div><button id="sample" class="secondary" type="button">예시 데이터 추가</button></div>
+  <section class="summary" aria-label="전체 거래 합계">
+    <article><span>전체 수입</span><strong id="income" class="income">0원</strong></article>
+    <article><span>전체 지출</span><strong id="expense" class="expense">0원</strong></article>
+    <article><span>현재 잔액</span><strong id="balance">0원</strong></article>
+  </section>
+  <div class="panels">
+    <section class="panel"><h2>거래 등록</h2><p class="muted">수입과 지출을 기록하세요.</p>
+      <form id="transaction-form" novalidate>
+        <div class="fields">
+          <label>날짜<input id="date" type="date" required></label>
+          <label>거래 유형<select id="type"><option>지출</option><option>수입</option></select></label>
+          <label>카테고리<select id="category"></select></label>
+          <label>금액 (원)<input id="amount" type="number" min="1" step="1" placeholder="0" required></label>
+        </div>
+        <label>내용<input id="memo" maxlength="60" placeholder="예: 점심 식사" required></label>
+        <button type="submit">거래 등록하기</button>
+        <p id="status" role="status" aria-live="polite">거래 정보를 입력해 주세요.</p>
+      </form>
+    </section>
+    <section class="panel"><h2>카테고리별 지출</h2><p class="muted">전체 지출 내역을 기준으로 분석합니다.</p><div class="chart-area"><canvas id="expense-chart" aria-label="카테고리별 지출 그래프" role="img"></canvas><p id="chart-empty">지출을 등록하면 그래프가 표시됩니다.</p></div><p id="chart-summary" class="muted"></p></section>
+  </div>
+  <section class="panel history"><div class="heading"><div><h2>거래 내역</h2><p class="muted" id="count">0건</p></div></div>
+    <div class="filters"><label>검색<input id="search" placeholder="내용 또는 카테고리 검색"></label><label>거래 유형<select id="filter"><option value="all">전체</option><option>수입</option><option>지출</option></select></label><label>월별 조회<input id="month" type="month"></label><button id="clear-filter" class="secondary" type="button">필터 초기화</button></div>
+    <div class="table-scroll"><table><thead><tr><th>날짜</th><th>유형</th><th>카테고리</th><th>내용</th><th>금액</th><th>관리</th></tr></thead><tbody id="transaction-list"></tbody></table></div>
+    <p class="muted footnote">거래 내역은 이 브라우저에 저장됩니다. 합계와 그래프는 검색 필터와 관계없이 전체 거래를 기준으로 표시합니다.</p>
+  </section>
+</main><footer>MoneyLog · 프론트엔드 웹 개발 프로젝트</footer>
+<noscript>JavaScript를 활성화해야 이용할 수 있습니다.</noscript>
+</body></html>
