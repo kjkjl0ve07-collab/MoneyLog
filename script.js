@@ -55,7 +55,7 @@ $(function () {
         const list = $('#transaction-list').empty();
         $('#count').text(filtered.length + '건 / 전체 ' + transactions.length + '건');
         if (filtered.length === 0) {
-            list.append($('<tr>').append($('<td>').attr('colspan', 6).addClass('empty').text('표시할 거래 내역이 없습니다.')));
+            list.append($('<tr>').append($('<td>').attr('colspan', 6).addClass('empty').text(transactions.length ? '검색 조건에 맞는 거래가 없습니다.' : '등록된 거래 내역이 없습니다.')));
         }
         filtered.forEach(function (item) {
             const row = $('<tr>');
