@@ -34,3 +34,5 @@ button:hover { filter: brightness(.93); } button:focus-visible, input:focus-visi
 th { background: #f0f5f2; color: #52675c; font-size: 13px; } th, td { padding: 13px 10px; border-bottom: 1px solid #e5ebe7; } td { overflow-wrap: anywhere; } td:nth-child(5) { font-weight: bold; white-space: nowrap; }
 .empty { text-align: center; padding: 30px; color: #65766e; } .footnote { margin-top: 16px; line-height: 1.6; } footer { text-align: center; padding: 20px; color: #65766e; font-size: 12px; }
 @media (max-width: 700px) { .wrap { padding-left: 14px; padding-right: 14px; } .panels { grid-template-columns: 1fr; } .summary { gap: 7px; } .summary article { padding: 12px; } .panel { padding: 16px; } .filters { grid-template-columns: 1fr 1fr; } .heading { flex-wrap: wrap; } header span { display: none; } }
+
+#expense-chart { width: 100%; height: 270px; min-width: 0; }

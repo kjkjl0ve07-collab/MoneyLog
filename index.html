@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MoneyLog | 나의 가계부</title>
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+  <script src="vendor/jquery.min.js" defer></script>
+  <script src="vendor/plotly.min.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -32,7 +32,7 @@
         <p id="status" role="status" aria-live="polite">거래 정보를 입력해 주세요.</p>
       </form>
     </section>
-    <section class="panel"><h2>카테고리별 지출</h2><p class="muted">전체 지출 내역을 기준으로 분석합니다.</p><div class="chart-area"><canvas id="expense-chart" aria-label="카테고리별 지출 그래프" role="img"></canvas><p id="chart-empty">지출을 등록하면 그래프가 표시됩니다.</p></div><p id="chart-summary" class="muted"></p></section>
+    <section class="panel"><h2>카테고리별 지출</h2><p class="muted">전체 지출 내역을 기준으로 분석합니다.</p><div class="chart-area"><div id="expense-chart" aria-label="카테고리별 지출 그래프" role="img"></div><p id="chart-empty">지출을 등록하면 그래프가 표시됩니다.</p></div><p id="chart-summary" class="muted"></p></section>
   </div>
   <section class="panel history"><div class="heading"><div><h2>거래 내역</h2><p class="muted" id="count">0건</p></div></div>
     <div class="filters"><label>검색<input id="search" placeholder="내용 또는 카테고리 검색"></label><label>거래 유형<select id="filter"><option value="all">전체</option><option>수입</option><option>지출</option></select></label><label>월별 조회<input id="month" type="month"></label><button id="clear-filter" class="secondary" type="button">필터 초기화</button></div>

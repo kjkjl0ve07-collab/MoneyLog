@@ -3,7 +3,6 @@ $(function () {
     const categories = { '지출': ['식비', '교통', '쇼핑', '문화', '기타'], '수입': ['용돈', '급여', '기타'] };
     const storageKey = 'moneylog-transactions-v1';
     let transactions = [];
-    let chart = null;
     let storageError = false;
     try {
         const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
@@ -66,26 +65,24 @@ $(function () {
             list.append(row);
         });
     }
-    // 5. 선택 항목: Chart.js 도넛 그래프
+    // 5. 선택 항목: Plotly.js 도넛 그래프
     function updateChart() {
         const totals = {};
         transactions.forEach(function (item) {
             if (item.type === '지출') totals[item.category] = (totals[item.category] || 0) + item.amount;
         });
         const labels = Object.keys(totals);
-        if (chart) { chart.destroy(); chart = null; }
         $('#chart-summary').text(labels.map(function (name) { return name + ' ' + won(totals[name]); }).join(' · '));
-        if (typeof Chart === 'undefined') {
-            $('#expense-chart').hide(); $('#chart-empty').show().text('그래프 라이브러리를 불러오지 못했습니다.'); return;
-        }
+        const graph = document.getElementById('expense-chart');
         $('#chart-empty').text('지출을 등록하면 그래프가 표시됩니다.').toggle(labels.length === 0);
         $('#expense-chart').toggle(labels.length > 0);
-        if (!labels.length) return;
-        chart = new Chart(document.getElementById('expense-chart'), {
-            type: 'doughnut',
-            data: { labels: labels, datasets: [{ data: Object.values(totals), backgroundColor: ['#23775c', '#78ad91', '#e7b96b', '#7694c3', '#b194c3'], borderWidth: 2 }] },
-            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
-        });
+        if (!labels.length) { Plotly.purge(graph); return; }
+        Plotly.react(graph, [{type: 'pie', hole: 0.55, labels: labels,
+            values: Object.values(totals), textinfo: 'percent',
+            marker: {colors: ['#23775c', '#78ad91', '#e7b96b', '#7694c3', '#b194c3']}}],
+            {margin: {t: 8, b: 8, l: 8, r: 8}, legend: {orientation: 'h', y: -0.08},
+             font: {family: 'sans-serif', size: 13}, autosize: true},
+            {responsive: true, displayModeBar: false});
     }
     function render() { updateTotals(); renderList(); updateChart(); }
     // 6. 거래 등록 및 선택 항목: 입력 오류/완료 상태 안내

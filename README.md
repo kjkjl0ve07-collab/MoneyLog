@@ -3,7 +3,7 @@
 개인의 수입과 지출을 기록하고 소비 현황을 확인하는 프론트엔드 웹 프로젝트입니다.
 
 ## 실행
-index.html을 브라우저에서 열거나 VS Code Live Server로 실행합니다. jQuery와 Chart.js는 CDN을 이용하므로 인터넷 연결이 필요합니다.
+index.html을 브라우저에서 열거나 VS Code Live Server로 실행합니다. jQuery와 Plotly.js를 vendor 폴더에 포함하여 인터넷 연결 없이 실행할 수 있습니다. 브라우저 저장은 HTTP 환경(Live Server 또는 GitHub Pages)을 권장합니다.
 
 ## 필수 기능
 - 수입·지출 등록 및 삭제
@@ -12,7 +12,7 @@ index.html을 브라우저에서 열거나 VS Code Live Server로 실행합니�
 - jQuery의 on(), append(), empty(), text()를 활용한 이벤트 처리와 DOM 조작
 
 ## 선택 항목 (2개)
-1. 외부 라이브러리: Chart.js로 카테고리별 지출 도넛 그래프 구현
+1. 외부 라이브러리: Plotly.js로 카테고리별 지출 도넛 그래프 구현
 2. 상태 안내: 잘못된 입력에는 오류 안내, 정상 등록에는 완료 안내 표시
 
 ## 데이터 저장
